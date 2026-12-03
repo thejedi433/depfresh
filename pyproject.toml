@@ -7,15 +7,15 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "httpx>=0.28.1",
-    "packaging>=26.3",
+    "httpx>=0.28.1,<0.29",  # pytest-httpx 0.36.x pins httpx==0.28.*; raise cap when upstream supports 0.29
+    "packaging>=26.4",
 ]
 
 [project.scripts]
 depfresh = "depfresh:main"
 
 [build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
+requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
