@@ -7,7 +7,7 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "httpx>=0.29.0",
+    "httpx>=0.28.1,<0.29",  # pytest-httpx 0.36.x pins httpx==0.28.*; raise cap when upstream supports 0.29
     "packaging>=26.4",
 ]
 
