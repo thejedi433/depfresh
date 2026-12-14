@@ -9,6 +9,13 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    ignore:
+      # pytest-httpx 0.36.2 (latest as of 2026-12-14) hard-pins httpx==0.28.*,
+      # so an httpx >=0.29 bump makes the dev group unsatisfiable. Dependabot
+      # has re-raised this and broken CI three times (PRs #7, #8, #9). Remove
+      # this block when pytest-httpx ships with a widened httpx requirement.
+      - dependency-name: "httpx"
+        versions: [ ">= 0.29" ]
     groups:
       dependencies:
         patterns:
