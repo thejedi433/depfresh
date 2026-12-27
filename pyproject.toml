@@ -7,7 +7,7 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "httpx>=0.28.1,<0.29",  # pytest-httpx 0.36.x pins httpx==0.28.*; raise cap when upstream supports 0.29
+    "httpx>=0.29,<1",  # pytest-httpx 1.0+ supports httpx >=0.28,<1 (unblocked 2026-12-25)
     "packaging>=26.4",
 ]
 
@@ -22,7 +22,7 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "pytest-httpx>=0.36.2",
+    "pytest-httpx>=1.0.0",
 ]
 
 [tool.pytest.ini_options]
